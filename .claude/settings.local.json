@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:sdk.poki.com)",
+      "Bash(python3 -c \":*)",
+      "Bash(python3:*)",
+      "Bash(magick \"assets/sprites/player.png\" -fuzz 8% -transparent \"#00ff00\" \"assets/sprites/player.png\")",
+      "Bash(convert --version)",
+      "Bash(sudo apt-get:*)",
+      "Bash(apt-get install:*)",
+      "Bash(convert \"assets/sprites/player.png\" -fuzz 8% -transparent \"#00ff00\" \"assets/sprites/player.png\")",
+      "Bash(convert \"assets/sprites/player.png\" -fuzz 15% -transparent \"#00ff00\" \"assets/sprites/player.png\")"
+    ]
+  }
+}
