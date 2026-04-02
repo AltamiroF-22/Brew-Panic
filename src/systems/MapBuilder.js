@@ -317,27 +317,30 @@ export default class MapBuilder {
     const z = ZONE_SHOP;
 
     // Y positions relative to zone top
-    const shelfY   = z.y + 60;
-    const counterY = z.y + 200;
-    const queueY   = z.y + 460;
+    // Shelves sit at the top of the shop zone with 16px padding
+    const shelfW   = 260;
+    const shelfCY  = z.y + 16 + SHELF_H / 2;
+    const counterY = z.y + 16 + SHELF_H + 48 + COUNTER_H / 2;
+    const queueY   = counterY + COUNTER_H / 2 + 24 + 200;
 
-    // Shelves (behind counter)
-    // Shelves tile exactly behind the counter (total 600+400+600 = COUNTER_W = 1600 px)
-    // Counter left edge = counterCX - COUNTER_W/2 = 2400 - 800 = 1600
+    // Three clearly separated shelves — positions given as left-edge X,
+    // converted to center X for the Interactable constructor.
+    // Gaps between shelves are ~810px each at the new world scale.
     const shelves = [
-      { id: 'SHELF_LEFT',   w: 600, cx: z.x + z.w / 2 - 500, cy: shelfY },
-      { id: 'SHELF_CENTER', w: 400, cx: z.x + z.w / 2,        cy: shelfY },
-      { id: 'SHELF_RIGHT',  w: 600, cx: z.x + z.w / 2 + 500,  cy: shelfY },
+      { id: 'SHELF_LEFT',   cx: z.x + 80                      + shelfW / 2, cy: shelfCY },
+      { id: 'SHELF_CENTER', cx: z.x + (z.w / 2) - 130         + shelfW / 2, cy: shelfCY },
+      { id: 'SHELF_RIGHT',  cx: z.x + z.w - 340               + shelfW / 2, cy: shelfCY },
     ];
 
-    for (const { id, w, cx, cy } of shelves) {
-      const item = new Interactable(scene, cx, cy, w, SHELF_H, {
+    for (const { id, cx, cy } of shelves) {
+      const item = new Interactable(scene, cx, cy, shelfW, SHELF_H, {
         id,
-        color: COL_SHELF,
-        strokeColor: 0xbb8866,
-        label: id.replace('_', ' '),
-        labelStyle: { fontSize: '11px', color: '#ddbb99' },
-        depth: DEPTH_ELEMENT,
+        color:       COL_SHELF,
+        strokeColor: 0x5a3820,   // darker border so each shelf reads as a separate object
+        strokeWidth: 2,
+        label:       id.replace('_', ' '),
+        labelStyle:  { fontSize: '10px', color: '#ddbb99' },
+        depth:       DEPTH_ELEMENT,
       });
       staticGroup.add(item.getGameObject());
       interactables.push(item);
