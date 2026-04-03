@@ -22,7 +22,10 @@ export const PLAYER_SCALE        = 0.22;
 export const BG_COLOR = 0x1a1030;
 
 // ─── Floor ────────────────────────────────────────────────────────────────────
-export const FLOOR_TILE_SCALE = 0.18;
+export const FLOOR_TILE_SCALE      = 0.18;
+export const SHOP_FLOOR_TILE_SCALE = 0.12;
+export const COUNTER_SCALE         = 0.2
+;
 
 // ─── Camera ───────────────────────────────────────────────────────────────────
 export const CAMERA_LERP          = 0.08;

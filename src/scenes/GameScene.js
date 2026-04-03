@@ -10,6 +10,7 @@ import Player             from '../entities/Player.js';
 import CameraSystem       from '../systems/CameraSystem.js';
 import MapBuilder         from '../systems/MapBuilder.js';
 import InteractionSystem  from '../systems/InteractionSystem.js';
+import DepthSystem        from '../systems/DepthSystem.js';
 import PokiService        from '../systems/PokiService.js';
 import DebugConsole       from '../ui/DebugConsole.js';
 
@@ -28,8 +29,8 @@ export default class GameScene extends Phaser.Scene {
       .setTileScale(FLOOR_TILE_SCALE)
       .setDepth(-1);
 
-    // Build map — returns static collision group, interactables, and spawn points
-    const { staticGroup, interactables, spawnPoints } = MapBuilder.build(this);
+    // Build map — returns static collision group, interactables, spawn points, and depth objects
+    const { staticGroup, interactables, spawnPoints, depthObjects } = MapBuilder.build(this);
 
     // Player spawns at the position defined in constants
     this._player = new Player(this, spawnPoints.player.x, spawnPoints.player.y);
@@ -42,6 +43,13 @@ export default class GameScene extends Phaser.Scene {
 
     // Camera follows player
     this._camera = new CameraSystem(this.cameras.main, this._player.sprite);
+
+    // Y-based depth sorting — player + all map objects sort by their screen Y
+    this._depth = new DepthSystem();
+    this._depth.add(this._player.sprite);
+    for (const obj of depthObjects) {
+      this._depth.add(obj);
+    }
 
     PokiService.gameplayStart();
 
@@ -61,6 +69,7 @@ export default class GameScene extends Phaser.Scene {
   update() {
     this._player.update();
     this._interaction.update();
+    this._depth.update();
     DebugConsole.update();
   }
 

@@ -22,7 +22,9 @@ export default class BootScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image('floor', 'assets/sprites/floor.png');
+    this.load.image('floor',       'assets/sprites/floor.png');
+    this.load.image('shop_floor',  'assets/sprites/shop_floor.png');
+    this.load.image('counter',     'assets/sprites/counter.png');
     this.load.spritesheet('player', 'assets/sprites/player.png', {
       frameWidth: PLAYER_FRAME_WIDTH,
       frameHeight: PLAYER_FRAME_HEIGHT,

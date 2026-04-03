@@ -9,7 +9,14 @@
       "Bash(sudo apt-get:*)",
       "Bash(apt-get install:*)",
       "Bash(convert \"assets/sprites/player.png\" -fuzz 8% -transparent \"#00ff00\" \"assets/sprites/player.png\")",
-      "Bash(convert \"assets/sprites/player.png\" -fuzz 15% -transparent \"#00ff00\" \"assets/sprites/player.png\")"
+      "Bash(convert \"assets/sprites/player.png\" -fuzz 15% -transparent \"#00ff00\" \"assets/sprites/player.png\")",
+      "Bash(convert \"assets/sprites/counter.png\" -fuzz 10% -transparent \"#000000\" \"assets/sprites/counter.png\")",
+      "Bash(identify -verbose assets/sprites/player.png)",
+      "Bash(convert assets/sprites/player.png -crop 256x256+0+0 +repage /tmp/frame0.png)",
+      "Bash(identify -verbose /tmp/frame0.png)",
+      "Bash(convert assets/sprites/player.png -fuzz 10% -transparent \"rgb\\(92,205,54\\)\" assets/sprites/player.png)",
+      "Bash(convert assets/sprites/player.png -crop 256x256+0+0 +repage /tmp/frame0_check.png)",
+      "Bash(convert /tmp/frame0_check.png -format \"%[pixel:u.p{0,0}]\" info:)"
     ]
   }
 }
